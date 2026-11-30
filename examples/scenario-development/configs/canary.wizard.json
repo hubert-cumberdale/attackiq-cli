@@ -1,0 +1,5 @@
+{
+  "scenario_name": "Course Local Canary",
+  "scenario_description": "Write, verify, and remove a synthetic temporary marker.",
+  "phase_description": "Write, verify, and remove a synthetic temporary marker."
+}

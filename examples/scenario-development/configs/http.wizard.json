@@ -1,0 +1,5 @@
+{
+  "scenario_name": "Course Bounded HTTP",
+  "scenario_description": "Check one explicit loopback fixture with bounded synthetic evidence.",
+  "phase_description": "Check one explicit loopback fixture with bounded synthetic evidence."
+}

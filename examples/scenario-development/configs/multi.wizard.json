@@ -1,0 +1,5 @@
+{
+  "scenario_name": "Course Multi Phase",
+  "scenario_description": "Require validated inputs, a local action, exact evidence, and cleanup.",
+  "phase_description": "Require validated inputs, a local action, exact evidence, and cleanup."
+}

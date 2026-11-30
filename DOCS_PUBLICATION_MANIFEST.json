@@ -1,0 +1,453 @@
+{
+  "allowlist": [
+    "docs/",
+    "examples/scenario-development/",
+    "mkdocs.yml",
+    "requirements-docs.txt",
+    "scripts/check_doc_links.py",
+    ".github/workflows/docs.yml"
+  ],
+  "created_utc": "2026-11-30T22:20:55+00:00",
+  "cross_tool_playbook_impact": "No cross-tool playbook impact: documentation and validation only.",
+  "files": {
+    ".github/workflows/docs.yml": {
+      "sha256": "cafc477f4b66c6c2cc791d48300fa629ed71dde2bc418cbb3c0914f27cb0ae37",
+      "size_bytes": 1569
+    },
+    "docs/AIQ_ASSIST_MCP_ADAPTER_DESIGN.md": {
+      "sha256": "1ac2bd13202c207dad6eb69e89dae30d474ad419f7f632ad64f9cd360be118a3",
+      "size_bytes": 9664
+    },
+    "docs/AIQ_ASSIST_MCP_CONTRACT.md": {
+      "sha256": "97dacaf174abe2570f7b444b4899a94ec5a4e2f02d2a35cdce61d0d0f95731d3",
+      "size_bytes": 10251
+    },
+    "docs/AIQ_ASSIST_MCP_PROVIDER_INTAKE.md": {
+      "sha256": "014a5c95d350a31614f599c487aeeb2412c5f9fc0eaab3de4a15a1c44bef9310",
+      "size_bytes": 3170
+    },
+    "docs/AIQ_ASSIST_MCP_PROVIDER_SOURCE.json": {
+      "sha256": "031a3f62a7b8609840ea3b81ff95aa213b10269ae5e1d7a0e73b5b7b9f501d45",
+      "size_bytes": 1111
+    },
+    "docs/ANVILOGIC_RECONCILIATION.md": {
+      "sha256": "f5115799b4b094114e977520e1026cc7e634d68f70259a9b0f9efcfda0e4366b",
+      "size_bytes": 5464
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "95a49b372e3b320ff7b95d5bd8513faa7fc2fbd456839a1e1b57d487a1090dc6",
+      "size_bytes": 18949
+    },
+    "docs/ARCHITECTURE_STANDARDS.md": {
+      "sha256": "3d5c0eb4093a62be81747157fcc99a4ebcbe3f7623bc51fb751e568a3d73d7b1",
+      "size_bytes": 30244
+    },
+    "docs/ARTIFACTORY_DELIVERY.md": {
+      "sha256": "83995e8fa755ae702aac1e21bc6bef08d6e7dd3eb8fffdc41c9c02de05defb00",
+      "size_bytes": 5804
+    },
+    "docs/BACKUP_DOMAIN_INTAKE_OBSERVABLE_FIELD_MAPPINGS.md": {
+      "sha256": "a3b42b8b81f35b1574298634d7be0bdb61b0515ba2f805b8e207b29b214e9d1f",
+      "size_bytes": 5150
+    },
+    "docs/CALL_FLOW.md": {
+      "sha256": "f965f6d0fa6e653cb655352901d6fbc12b8e47d894fa1da4e898ccba3b435052",
+      "size_bytes": 3037
+    },
+    "docs/CATALOG_CONTRACT.md": {
+      "sha256": "062a4ecf774b78665d324ff54d630deb53b4c9935227563e8eeef4deb1dbc016",
+      "size_bytes": 3587
+    },
+    "docs/COLLABORATOR_PLAYBOOK.md": {
+      "sha256": "e479bff71af14dc64d93c541370e6553b4f2306dadbd8b7ee6b7dcc5b12c875c",
+      "size_bytes": 13134
+    },
+    "docs/CONFIGURATION_BACKUP_ENDPOINT_CATALOG.example.json": {
+      "sha256": "392c962cdcc40be954f591fc45704404c5ed0385a3bc21411140df08c31fb1b7",
+      "size_bytes": 690
+    },
+    "docs/CONFIGURATION_BACKUP_ENDPOINT_CATALOG.schema.json": {
+      "sha256": "7b19042d5ba5ddd659763e7ae3b521f2fe9c0f79e0972ecdb4f6486a7a022be6",
+      "size_bytes": 2397
+    },
+    "docs/CONFIGURATION_BACKUP_RUNBOOK.md": {
+      "sha256": "8524acc8cb2c30ca8bca68da333795beb6b92a20156e319efcaeb8b0e9e0fc8f",
+      "size_bytes": 9105
+    },
+    "docs/DECISIONS.md": {
+      "sha256": "37328a9f36a52a4db325d69d6141796119f0a0d936f11c0947af98236d02e22a",
+      "size_bytes": 4587
+    },
+    "docs/DETECTION_RULE_WRAPPER_REVIEW.md": {
+      "sha256": "31a35d554ba9783397e3a53bdd6151919f104f096cd4c8331ff4904293f5815e",
+      "size_bytes": 14191
+    },
+    "docs/DOCS_HOSTING.md": {
+      "sha256": "9f9fa386a2dc89d9c3cd16d3c566e57d29d91a8e644f124eff630e89606674a7",
+      "size_bytes": 6869
+    },
+    "docs/EXPORT_FLOW.md": {
+      "sha256": "6e12a48947da74bdc5e07261c17f2360ff792f1e90c447f7b3c1fe1b9a1c84ca",
+      "size_bytes": 3336
+    },
+    "docs/GA_GATE_5_READINESS_CHECKLIST.md": {
+      "sha256": "90ff66684ea61aa96229cd8090954e695b4da1abf5bba086f7fa2d619487d8ad",
+      "size_bytes": 9174
+    },
+    "docs/GA_STABLE_CONTRACT.md": {
+      "sha256": "7307376083429ac68233d45ca0cb0d0aeb5963688501f9eba017b560180970db",
+      "size_bytes": 24258
+    },
+    "docs/GOVERNANCE.md": {
+      "sha256": "42acc102870910ed65e35d8a7d62bb8b835c5197a247c5225691fe989997e081",
+      "size_bytes": 2986
+    },
+    "docs/HASH_PINNED_LOCK_EVALUATION.md": {
+      "sha256": "8527de82481df9409c76ca250d333e447884d75ee935480d1efc74f855c9747f",
+      "size_bytes": 4040
+    },
+    "docs/INTEGRATION_BOUNDARIES.md": {
+      "sha256": "2cf020ea95235acd20b2f63326a7e9a9ff473e998e3a5cdf1950a5e9d8aa6845",
+      "size_bytes": 3410
+    },
+    "docs/JOINER.md": {
+      "sha256": "14a3a04a01c92f4a2a879eb214a551e26d151acc3509934804a419580c780514",
+      "size_bytes": 4418
+    },
+    "docs/JOINER_FLOW.md": {
+      "sha256": "a735528909dd07f7911c23c5abbca19c49304e3322bd4fff4a386a8d34ff1b45",
+      "size_bytes": 2752
+    },
+    "docs/MAINTENANCE.md": {
+      "sha256": "edf3759343ea5450ce7d5a305999acf750aca41c0ac5037629fe24deab677d77",
+      "size_bytes": 68620
+    },
+    "docs/NO_ARTIFACTORY_RELEASE_EVIDENCE_TEMPLATE.md": {
+      "sha256": "56cd54b291c3b5b5c56ecf16e65e5909baf3464be691e8ae70673383d158dc04",
+      "size_bytes": 8139
+    },
+    "docs/POST_DOWNLOAD_PACKAGE_EVIDENCE_CHECKLIST.md": {
+      "sha256": "20723df06de1acf45f6f9fbcfd9e5274f33c26cf34c12d00295d131eb1a7fdab",
+      "size_bytes": 5369
+    },
+    "docs/PRODUCTION_OPERATOR_RUNBOOK.md": {
+      "sha256": "4415a79d3f8b34baf25f1eb5ec5cd512cac282ebeb27e9f76ec37602561f74de",
+      "size_bytes": 17345
+    },
+    "docs/PRODUCTION_READINESS.md": {
+      "sha256": "67a373d50e2034601c7746168c750f986e482655cc2685ab8835333de8dd7de7",
+      "size_bytes": 17147
+    },
+    "docs/PUBLIC_RELEASE.md": {
+      "sha256": "f87402837619cbeefa3b9352f8dc7fda6c445e706adb3840f9300a1dacba957f",
+      "size_bytes": 12014
+    },
+    "docs/READ_ONLY_WRAPPER_2026-07-17_SELECTION_REVIEW.md": {
+      "sha256": "ec4fc0601049e544b4b7a834c0ddad216b7c907b3e5e9f3ce189a0fa232703f0",
+      "size_bytes": 5089
+    },
+    "docs/READ_ONLY_WRAPPER_INVENTORY.md": {
+      "sha256": "e256dcdaffd5d458fee639017d6d2c0422164be9a039f459ce91642aea845521",
+      "size_bytes": 9771
+    },
+    "docs/READ_ONLY_WRAPPER_REDACTION_RETENTION_REVIEW.md": {
+      "sha256": "60b0858a3001922f9c48e14130a01809c638c75567fd6f3c01541252de036a80",
+      "size_bytes": 6037
+    },
+    "docs/REGRESSION_TESTING_STRATEGY.md": {
+      "sha256": "26a8af179c3a8b96891b777bfe3275268d5e6d5b9cef8178e7f5d10886c02177",
+      "size_bytes": 2500
+    },
+    "docs/RELEASE_AUDIT_WRAPPER_EVALUATION.md": {
+      "sha256": "66b8f4be686c5823999a67a6fb68c5c7d41a16b072af2f53efd88b7f45dd86ce",
+      "size_bytes": 4759
+    },
+    "docs/RELEASE_PREP_EVIDENCE_CHECKLIST.md": {
+      "sha256": "fe865af58299b7ed5b0839b127f585421d3b2c1f465468a2cb804ece6ac451da",
+      "size_bytes": 3871
+    },
+    "docs/RESULTS_CSV_EXPORT_CONTRACT.md": {
+      "sha256": "2bb1b51db8be8dd2cf681a7157be5223c7ee00c121e08afe8d3f1b283f8ab931",
+      "size_bytes": 5012
+    },
+    "docs/REVIEW_2026-02-12_ARCH_SECURITY_TESTS.md": {
+      "sha256": "abfe00914b04348c08d3bb9d06dd4f65621fcb1da8c3a26dca9c8b8e50bb5d1f",
+      "size_bytes": 7111
+    },
+    "docs/REVIEW_2026-05-27_ENTERPRISE_MATURITY.md": {
+      "sha256": "99fbf66122feee466c1ef0016fa46e3e16a7c939bc22321177efe786f4b44b9d",
+      "size_bytes": 16379
+    },
+    "docs/REVIEW_2026-05-29_POST_75_RELEASE_READINESS.md": {
+      "sha256": "4669059d81ae023a183679c2ff750420584d8a3f291a4d851f964f4d9facfac0",
+      "size_bytes": 9856
+    },
+    "docs/REVIEW_2026-07-08_PROJECT_DIRECTION.md": {
+      "sha256": "dd85628eb3be39f11cdf0696231a2bfd67bcb1884fe10ae13e8d51cf4a0ff799",
+      "size_bytes": 62091
+    },
+    "docs/REVIEW_AUTOMATION.md": {
+      "sha256": "bae1841a5c95ef6608b7fe0de46d33a87a0c95bce2490ed4f7ec029fbd87df1d",
+      "size_bytes": 1394
+    },
+    "docs/REVIEW_STANDARDS.md": {
+      "sha256": "a29258a70ac22ea64e543c2243a4c75ac483cab1a1162de935dbf4bde0ce370c",
+      "size_bytes": 1853
+    },
+    "docs/ROADMAP.md": {
+      "sha256": "b32494ca14378cb2d43a950f9382b2511ab3460851eb553ee8b507edffa32209",
+      "size_bytes": 54229
+    },
+    "docs/SCENARIO_WIZARD_LOCAL_CREATE.md": {
+      "sha256": "ee95d02b848e78cbbf86420c06fc904f22d34dd08b0f0caad039dd65bb665112",
+      "size_bytes": 10074
+    },
+    "docs/SESSION_BOOTSTRAP.md": {
+      "sha256": "3509f6a909943f5cb97c27a3fee7a2e9686895c12d306d6973804429289041e7",
+      "size_bytes": 3011
+    },
+    "docs/SIGNING_ATTESTATION.md": {
+      "sha256": "dd474268b9da44745992d71cb496e3d5793644a0d071416ff64df326adea3f75",
+      "size_bytes": 5344
+    },
+    "docs/STATE.md": {
+      "sha256": "13acb73d97720e19dadbdedc823cc0798507a1a8853c888745e57ef7993c5db7",
+      "size_bytes": 38503
+    },
+    "docs/TUI_DRY_RUN_PREVIEW_DESIGN.md": {
+      "sha256": "2bc23e79a3a54b0f12b166f7907d01e0104e39c0c36d48f52ee00b40e8b9cbf3",
+      "size_bytes": 11497
+    },
+    "docs/TUI_FLOW.md": {
+      "sha256": "14e26c33a0fea7a110b0d021cfa7ebf76960ca2be8e6fe33e4d6c63e4ea0d5c3",
+      "size_bytes": 3697
+    },
+    "docs/UX_MODEL.md": {
+      "sha256": "e33d7d6142475332bb6aa186ea59813d54fc9e059e683b00247eec8802315f4d",
+      "size_bytes": 7544
+    },
+    "docs/VERSIONING.md": {
+      "sha256": "7933172482a8e6393f012ac1d7bc57735265ef5ee52efb079c0e63e48efdaf23",
+      "size_bytes": 3586
+    },
+    "docs/agent-snippets.md": {
+      "sha256": "c2fe304c7cc871018eb7557b8f6ba55c3b11b950edf6e2f4b6ec5af4d9b17dd9",
+      "size_bytes": 729
+    },
+    "docs/contracts/call.yaml": {
+      "sha256": "caa67ae454d730f2164b20b4078caee2fced41b97ffb0f685718f0c0848fc6d9",
+      "size_bytes": 3891
+    },
+    "docs/contracts/export.yaml": {
+      "sha256": "a78346c0a1d6e564f45b0c448b59628ac67356ae03c4a5f5b60c298ea1cfa2b6",
+      "size_bytes": 3671
+    },
+    "docs/contracts/joiner.yaml": {
+      "sha256": "40607edebf8c0ff84c7a0e7d5bd619a06775027700d09ecd80fdd3a5b7fe587a",
+      "size_bytes": 3385
+    },
+    "docs/contracts/templates/deep_dive.md.j2": {
+      "sha256": "363db061c5ab1831f1232ced483712e40375cfc5834c82981002ae0682c1c749",
+      "size_bytes": 269
+    },
+    "docs/contracts/tui.yaml": {
+      "sha256": "0a2f32fb9cf0b2d3297683fd500e6005377caf97ba886a363ec2bb7eb81a3252",
+      "size_bytes": 4388
+    },
+    "docs/index.md": {
+      "sha256": "011dbbcc557294f6124cbef154d04a28bef8b04657f0b33fc25f162e7398d6a3",
+      "size_bytes": 2650
+    },
+    "docs/integration-cards/AIQ_ASSIST_MCP.md": {
+      "sha256": "2fbab160a54ac240ea7adf56e7bfd95792190da9c35975e46f2cfc73fd487d84",
+      "size_bytes": 2814
+    },
+    "docs/integration-cards/AIQ_INTEGRATION.md": {
+      "sha256": "6ff1d2ef9088de7f899eadc77d807a3c8ffce671367e54595f48f6e369335210",
+      "size_bytes": 866
+    },
+    "docs/playbooks/bank-baselines-production.md": {
+      "sha256": "e48410dc6cf10e28b93087206d920d4d93818d1447ae7c082ec9a4a1953bde3e",
+      "size_bytes": 21528
+    },
+    "docs/playbooks/scenario-development/advanced.md": {
+      "sha256": "887995f1bf16ea711568e4e24f4f0df005884cad1abc0fa7d519e80076afea83",
+      "size_bytes": 8622
+    },
+    "docs/playbooks/scenario-development/bounded-http.md": {
+      "sha256": "9192cac394cc822f78de2831828c6daf1e811c92cd505143059614e56da9990c",
+      "size_bytes": 13661
+    },
+    "docs/playbooks/scenario-development/design.md": {
+      "sha256": "b16fc371c0aca7267359f96b3a455a9e9c11ac2bf051139598f78150528642f0",
+      "size_bytes": 3003
+    },
+    "docs/playbooks/scenario-development/index.md": {
+      "sha256": "2f18c1535c3d5fed041274581f7b44c7f1d4d1919480515c6a9165299eafee27",
+      "size_bytes": 3338
+    },
+    "docs/playbooks/scenario-development/local-canary.md": {
+      "sha256": "e295f74de394bcd5edfc1a1f4b5b44b922020c4097bda4d5081bc2c7c729dc26",
+      "size_bytes": 5775
+    },
+    "docs/playbooks/scenario-development/multi-phase.md": {
+      "sha256": "9a899a65f759bee51a524ef5719cfa352b79043fd6e9f543d5bc9d66b2215d92",
+      "size_bytes": 10401
+    },
+    "docs/playbooks/scenario-development/orientation.md": {
+      "sha256": "0999eefa24cedd6c0f895162e58bb1ede3065e8da6131edaf9496180ac181176",
+      "size_bytes": 5004
+    },
+    "docs/playbooks/scenario-development/packaging.md": {
+      "sha256": "8711ca2d5023118c4de0349b9bf4dd5e37aba3b9b60d69de21accb9b74d3917b",
+      "size_bytes": 13824
+    },
+    "docs/playbooks/scenario-upload.md": {
+      "sha256": "7722175dc0e0ceb48ef634e3b097ebf218c1dd07d51c8f234c35dfafcec1a33e",
+      "size_bytes": 1637
+    },
+    "docs/sub-agent-scope.md": {
+      "sha256": "33cecf88d45cb0fc9f56b2369c9ab92c5549b7e1d80b67e430df6c0ccee10b24",
+      "size_bytes": 897
+    },
+    "docs/wiki/attackiq-assessment-workflows.md": {
+      "sha256": "e57047e68916b159d3af4586c5fe217690d6da9a631242a62b25c0d3a77f2968",
+      "size_bytes": 3155
+    },
+    "docs/wiki/authentication.md": {
+      "sha256": "a89b2a8e504a8b7fcec786793e59cc4100b7d8bb9318a24da952da0b8abe9115",
+      "size_bytes": 1407
+    },
+    "docs/wiki/enterprise-bas-workflows.md": {
+      "sha256": "b1e41fa0171aa97ac0ba2794ed4bf7a27d705940009f2998d3fdb33b35fecaa1",
+      "size_bytes": 1381
+    },
+    "docs/wiki/getting-started.md": {
+      "sha256": "ba0795282c1d1e2f300bc8fe27ba7d26c7c8a9f79480be2b043a6f64af97f108",
+      "size_bytes": 4102
+    },
+    "docs/wiki/index.md": {
+      "sha256": "087a38eba09b52a43fe616b643978061a48fb7c892d437ece98577bca78e8303",
+      "size_bytes": 388
+    },
+    "docs/wiki/operator-guide.md": {
+      "sha256": "92d5be0dded3cc017389ab536b223e1732b97aa581a644a3be836110bb34418c",
+      "size_bytes": 33900
+    },
+    "docs/wiki/screenshots.md": {
+      "sha256": "642e198e1ff9b2b812dcafffec80c541c77aa20a9e6d77065202848b213b6be7",
+      "size_bytes": 928
+    },
+    "examples/scenario-development/README.md": {
+      "sha256": "249c793a37f521a84bc456145684c0ca3b0099593d29b1ea7cdf7f2860ba7275",
+      "size_bytes": 1768
+    },
+    "examples/scenario-development/configs/canary.model.json": {
+      "sha256": "db80970ee89875149392c06b858e7e2a26928f3931d344589cdddca3a6ddbeef",
+      "size_bytes": 47
+    },
+    "examples/scenario-development/configs/canary.wizard.json": {
+      "sha256": "d68e2660297f7939b7500b754cc45ce513350ded5e08025772e848476365ab3e",
+      "size_bytes": 212
+    },
+    "examples/scenario-development/configs/http.model.json": {
+      "sha256": "b7abcaac442519fe643b4689ed9d45539a993b4e32b7f15d504051e9847ec86e",
+      "size_bytes": 89
+    },
+    "examples/scenario-development/configs/http.wizard.json": {
+      "sha256": "7bd510dd70a311d2c0e552ea483fc4e9be31572441c0ae7527048ac218db065e",
+      "size_bytes": 238
+    },
+    "examples/scenario-development/configs/multi.model.json": {
+      "sha256": "28c3ded2972c9e729a61d3e6cdbfe23ed69fb719217884d830287ae376a6aa77",
+      "size_bytes": 70
+    },
+    "examples/scenario-development/configs/multi.wizard.json": {
+      "sha256": "139f74349d807021e4c38935bc658e7b3c98f9e8a2664296f85a5d022660358e",
+      "size_bytes": 241
+    },
+    "examples/scenario-development/scenario_course/__init__.py": {
+      "sha256": "65fbd43306174a649daa78406661a27093a5081c2a41483cbf03f83cd72e4b99",
+      "size_bytes": 78
+    },
+    "examples/scenario-development/scenario_course/bounded_http.py": {
+      "sha256": "1cf475a9df336898f6b7482deb876f4c9855ec137cc286c75ced9500e3569da6",
+      "size_bytes": 3351
+    },
+    "examples/scenario-development/scenario_course/canary.py": {
+      "sha256": "a1994efae3e0b1475e0ad5c803c093bf71c27cc88609b782b5239ebc67461461",
+      "size_bytes": 941
+    },
+    "examples/scenario-development/scenario_course/fixture.py": {
+      "sha256": "f57dd60af9e5d40a440b0fcbf63cb607edd5c759725e39e815e2f51cb9a5ced1",
+      "size_bytes": 895
+    },
+    "examples/scenario-development/scenario_course/multiphase.py": {
+      "sha256": "72a0deaa15b1d6457b1443275783f92ecc3e38f545c9ce01490673e64e887aa2",
+      "size_bytes": 2357
+    },
+    "examples/scenario-development/stage.py": {
+      "sha256": "55efc5c8a15b09a084691bf5c80dc69f1459b3bbcb21249b4539b22976402dd1",
+      "size_bytes": 3883
+    },
+    "examples/scenario-development/tests/conftest.py": {
+      "sha256": "22660366df348b7dd798985864fef8b45832ed455f8bb8e8a96a1683ab21318e",
+      "size_bytes": 110
+    },
+    "examples/scenario-development/tests/test_canary.py": {
+      "sha256": "4bebab4db3d2f3150405172a5e39f87f4d6b1fa5411b42e7f4657b17fc78cf8a",
+      "size_bytes": 925
+    },
+    "examples/scenario-development/tests/test_course_docs.py": {
+      "sha256": "897b5fccc12b6110884988826fd4d5855624d9241fb8cb1a46b94da261f80c93",
+      "size_bytes": 1073
+    },
+    "examples/scenario-development/tests/test_http.py": {
+      "sha256": "2d8e4f1a9edef1b6deabc135c708f1de6c27de119967c46a833a63656c6610c5",
+      "size_bytes": 4133
+    },
+    "examples/scenario-development/tests/test_multiphase.py": {
+      "sha256": "9d5645fb453275538d2ecb25483e7b606a70bdec84496de0f115be48a93ae120",
+      "size_bytes": 2394
+    },
+    "examples/scenario-development/tests/test_stage.py": {
+      "sha256": "461c19730068d7ef199a53aad0048fb91deac4d1e45ba4ce0d7502b1464cc3a1",
+      "size_bytes": 1252
+    },
+    "examples/scenario-development/wizard/main_multi.py": {
+      "sha256": "d0383a03fa6574a9e99a19342da2792d481e3b4695902970b50fc96906c5bb68",
+      "size_bytes": 1429
+    },
+    "examples/scenario-development/wizard/main_single.py": {
+      "sha256": "c683c27831e570cb58c423e524b87c320a32d8184e4b2790bdd010756f7b60dc",
+      "size_bytes": 626
+    },
+    "examples/scenario-development/wizard/multi_phase.py": {
+      "sha256": "a034cb11da0ad51f680fbba1ae73d5659884d8f955d9d89f0abc4e6f3c244592",
+      "size_bytes": 1193
+    },
+    "examples/scenario-development/wizard/single_phase.py": {
+      "sha256": "ef620efee803d36825c0ce2c5ff31b1b9f7f7126df5f5a8469144dfc1617f45d",
+      "size_bytes": 1723
+    },
+    "mkdocs.yml": {
+      "sha256": "23b1b6d1eea7e364b5e087dd1a6cb8d6be55fa236c54ecc546cc578d2a2a6be0",
+      "size_bytes": 5113
+    },
+    "requirements-docs.txt": {
+      "sha256": "457264cb6242c0165eca4501d9e950b8ac8cd08bc9e7689edf67bf0f77a1814f",
+      "size_bytes": 405
+    },
+    "scripts/check_doc_links.py": {
+      "sha256": "ccc8f663dd14eccc7b08afcfced602e2db6e853f17af44031d863a68469638eb",
+      "size_bytes": 9695
+    }
+  },
+  "previous_public_commit": "d2588ce916abc8f677a9d9323864d8da7250c1ae",
+  "public_branch": "docs-site",
+  "public_repo": "hubert-cumberdale/attackiq-cli",
+  "publication_scope": "documentation-only",
+  "schema_version": 1,
+  "source_commit": "49c4864013fac4c2f6f16e302c4b4891dee87c8d",
+  "source_snapshot": "git-archive"
+}

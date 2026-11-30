@@ -1,0 +1,59 @@
+name: Documentation
+
+on:
+  push:
+    branches: ["docs-site"]
+  pull_request:
+    paths:
+      - "docs/**"
+      - "examples/scenario-development/**"
+      - "mkdocs.yml"
+      - "requirements-docs.txt"
+      - "scripts/check_doc_links.py"
+      - ".github/workflows/docs.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-pages-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pinned documentation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-docs.txt
+      - name: Build documentation
+        run: python -m mkdocs build --strict --site-dir site
+      - name: Validate rendered documentation links
+        run: python scripts/check_doc_links.py --site-dir site
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: >-
+      github.repository == 'hubert-cumberdale/attackiq-cli' &&
+      github.ref == 'refs/heads/docs-site' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
