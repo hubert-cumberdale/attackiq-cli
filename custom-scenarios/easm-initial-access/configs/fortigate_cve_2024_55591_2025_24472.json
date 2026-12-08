@@ -1,0 +1,5 @@
+{
+  "scenario_name": "EASM FortiGate CVE 2024 55591 2025 24472 Safe Applicability Probe",
+  "scenario_description": "Validates FortiOS management-interface applicability for CVE-2024-55591 and CVE-2025-24472 without bypassing authentication. Affected: FortiOS 7.0.0-7.0.16. First fixed release or required remediation: FortiOS 7.0 -> 7.0.17. Prerequisites: the administrative interface is network-reachable. Advisory source: https://www.fortiguard.com/psirt/FG-IR-24-535. Safe behavior: one HEAD request targets a random nonexistent login resource and never upgrades a WebSocket, creates an administrator, or changes configuration. A positive response is an exposure signal only; this probe does not prove exploitability.",
+  "phase_description": "Fail closed unless approval, exact product, observed version, and prerequisites match. Affected: FortiOS 7.0.0-7.0.16. Fixed/remediated: FortiOS 7.0 -> 7.0.17. one HEAD request targets a random nonexistent login resource and never upgrades a WebSocket, creates an administrator, or changes configuration."
+}

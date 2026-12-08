@@ -1,0 +1,119 @@
+{
+  "description": "Handwritten synthetic scenarios and request-schema subsets; no provider responses.",
+  "template_contracts": {
+    "bundled": {
+      "paths": {
+        "/v1/assessments/project_from_template": {
+          "post": {
+            "operationId": "v1_assessments_project_from_template_create",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "template": {
+                        "type": "string"
+                      },
+                      "project_name": {
+                        "type": "string"
+                      },
+                      "blueprint": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "template"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidate": {
+      "paths": {
+        "/v1/assessments/project_from_template": {
+          "post": {
+            "operationId": "v1_assessments_project_from_template_create",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "template": {
+                        "type": "string"
+                      },
+                      "project_name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "template"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scenario": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Synthetic T1059.001 Windows scenario",
+    "description": "Synthetic description; names alone do not establish coverage.",
+    "scenario_type": "Synthetic",
+    "scenario_tags": [
+      {
+        "tag": {
+          "display_name": "T1059.001"
+        }
+      }
+    ],
+    "supported_platforms": {
+      "Windows": ">=0"
+    },
+    "description_json": "{\"failure_criteria\": \"Synthetic failure\", \"prerequisites\": \"Synthetic prerequisite\", \"prevention_criteria\": \"Synthetic prevention\"}"
+  },
+  "source_scenarios": [
+    {
+      "schema_version": 1,
+      "id": "TS-SYNTHETIC",
+      "title": "Synthetic chain",
+      "description": "Synthetic",
+      "platforms": [],
+      "stages": [
+        {
+          "order": 1,
+          "id": "stage-1",
+          "name": "Execute",
+          "identifiers": [
+            {
+              "id": "TI-SYNTHETIC",
+              "title": "Synthetic execution",
+              "behavioral_intent": "Synthetic execution",
+              "attack_ids": [
+                "T1059.001"
+              ],
+              "platforms": [
+                "Windows"
+              ],
+              "tactics": [
+                "Execution"
+              ],
+              "references": [],
+              "rule_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

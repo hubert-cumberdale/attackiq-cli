@@ -1,0 +1,36 @@
+{
+  "count": 2,
+  "next": "https://api.example.com/v1/unified_mitigations_with_relations?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "name": "Synthetic inventory rule",
+      "source_type": "custom",
+      "severity": "high",
+      "stage": "test",
+      "is_active": true,
+      "modified": "2026-11-25T12:00:00Z",
+      "content": "PRIVATE_FIXTURE_MARKER",
+      "description": "PRIVATE_FIXTURE_MARKER",
+      "source": "https://example.com/PRIVATE_FIXTURE_MARKER",
+      "reference_id": "PRIVATE_FIXTURE_MARKER",
+      "metadata": {"configuration": "PRIVATE_FIXTURE_MARKER"},
+      "vendor_alert_rule": "PRIVATE_FIXTURE_MARKER",
+      "projects": "PRIVATE_FIXTURE_MARKER",
+      "detection_results": "PRIVATE_FIXTURE_MARKER",
+      "notes": [{"text": "PRIVATE_FIXTURE_MARKER"}],
+      "notes_count": "PRIVATE_FIXTURE_MARKER",
+      "tags": [{"name": "PRIVATE_FIXTURE_MARKER"}],
+      "company": "PRIVATE_FIXTURE_MARKER",
+      "user": "PRIVATE_FIXTURE_MARKER",
+      "user_id": "PRIVATE_FIXTURE_MARKER",
+      "parent_rule_id": "PRIVATE_FIXTURE_MARKER",
+      "parent_rule_name": "PRIVATE_FIXTURE_MARKER",
+      "object_fingerprint": "PRIVATE_FIXTURE_MARKER",
+      "last_activity": "PRIVATE_FIXTURE_MARKER",
+      "unknown": {"nested": "PRIVATE_FIXTURE_MARKER"}
+    },
+    {"name": "Minimal synthetic rule", "source_type": "", "severity": null, "stage": ""}
+  ]
+}

@@ -1,0 +1,952 @@
+{
+  "contract": {
+    "components": {
+      "schemas": {
+        "BlankEnum": {
+          "enum": [
+            ""
+          ]
+        },
+        "EdrScanSchedule": {
+          "properties": {
+            "created": {
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "data_source": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "data_source_id": {
+              "format": "uuid",
+              "type": "string",
+              "writeOnly": true
+            },
+            "day_of_week": {
+              "maximum": 32767,
+              "minimum": -32768,
+              "nullable": true,
+              "type": "integer"
+            },
+            "days_of_week": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "fire_at": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "last_fired_at": {
+              "format": "date-time",
+              "nullable": true,
+              "readOnly": true,
+              "type": "string"
+            },
+            "modified": {
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 255,
+              "type": "string"
+            },
+            "schedule_type": {
+              "$ref": "#/components/schemas/ScheduleTypeEnum"
+            },
+            "target_asset_ids": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "time_of_day": {
+              "format": "time",
+              "nullable": true,
+              "type": "string"
+            },
+            "week_interval": {
+              "maximum": 32767,
+              "minimum": -32768,
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "created",
+            "data_source",
+            "data_source_id",
+            "id",
+            "last_fired_at",
+            "modified",
+            "name",
+            "schedule_type"
+          ],
+          "type": "object"
+        },
+        "NullEnum": {
+          "enum": [
+            null
+          ]
+        },
+        "PatchedEdrScanSchedule": {
+          "properties": {
+            "created": {
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "data_source": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "data_source_id": {
+              "format": "uuid",
+              "type": "string",
+              "writeOnly": true
+            },
+            "day_of_week": {
+              "maximum": 32767,
+              "minimum": -32768,
+              "nullable": true,
+              "type": "integer"
+            },
+            "days_of_week": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "fire_at": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "last_fired_at": {
+              "format": "date-time",
+              "nullable": true,
+              "readOnly": true,
+              "type": "string"
+            },
+            "modified": {
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "name": {
+              "maxLength": 255,
+              "type": "string"
+            },
+            "schedule_type": {
+              "$ref": "#/components/schemas/ScheduleTypeEnum"
+            },
+            "target_asset_ids": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "time_of_day": {
+              "format": "time",
+              "nullable": true,
+              "type": "string"
+            },
+            "week_interval": {
+              "maximum": 32767,
+              "minimum": -32768,
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "PatchedScenarioMasterJobScenarioSerializerWrite": {
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "model_json": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "order": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scenario": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "scenario_master_job": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "PatchedUnifiedMitigationProjectUpdate": {
+          "properties": {
+            "company_id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "metadata": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "project": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "unified_mitigation": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "PatchedUnifiedMitigationUpdate": {
+          "properties": {
+            "company": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "content": {
+              "nullable": true,
+              "type": "string"
+            },
+            "description": {
+              "nullable": true,
+              "type": "string"
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "metadata": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parent_rule": {
+              "format": "uuid",
+              "nullable": true,
+              "type": "string"
+            },
+            "reference_id": {
+              "maxLength": 1000,
+              "nullable": true,
+              "type": "string"
+            },
+            "severity": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SeverityEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "source": {
+              "nullable": true,
+              "type": "string"
+            },
+            "source_type": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SourceTypeEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "stage": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/StageEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "tag_ids": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array",
+              "writeOnly": true
+            },
+            "unifiedmitigationtype": {
+              "nullable": true,
+              "readOnly": true,
+              "type": "integer"
+            },
+            "user": {
+              "format": "email",
+              "nullable": true,
+              "readOnly": true,
+              "type": "string"
+            },
+            "user_id": {
+              "readOnly": true,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "PublicPartnerCustomerSSOSettingsWrite": {
+          "properties": {
+            "auto_provision_enabled": {
+              "type": "boolean"
+            },
+            "auto_provision_role": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "company": {
+              "format": "uuid",
+              "nullable": true,
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "entity_id": {
+              "nullable": true,
+              "type": "string"
+            },
+            "group_attribute_name": {
+              "maxLength": 24,
+              "nullable": true,
+              "type": "string"
+            },
+            "group_name": {
+              "maxLength": 48,
+              "nullable": true,
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "idp_cert": {
+              "format": "uri",
+              "type": "string"
+            },
+            "idp_cert_sha1": {
+              "nullable": true,
+              "type": "string"
+            },
+            "idp_metadata": {
+              "format": "uri",
+              "type": "string"
+            },
+            "idp_metadata_sha1": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "want_assertions_signed": {
+              "type": "boolean"
+            },
+            "want_response_signed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "company"
+          ],
+          "type": "object"
+        },
+        "ScheduleTypeEnum": {
+          "enum": [
+            "ONE_SHOT",
+            "DAILY",
+            "WEEKLY"
+          ],
+          "type": "string"
+        },
+        "SeverityEnum": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ],
+          "type": "string"
+        },
+        "SourceTypeEnum": {
+          "enum": [
+            "repository",
+            "integration",
+            "custom",
+            "ava"
+          ],
+          "type": "string"
+        },
+        "StageEnum": {
+          "enum": [
+            "dev",
+            "test",
+            "staging",
+            "prod"
+          ],
+          "type": "string"
+        },
+        "UnifiedMitigationCreate": {
+          "properties": {
+            "company": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "content": {
+              "nullable": true,
+              "type": "string"
+            },
+            "description": {
+              "nullable": true,
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "metadata": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parent_rule": {
+              "format": "uuid",
+              "nullable": true,
+              "type": "string"
+            },
+            "reference_id": {
+              "maxLength": 1000,
+              "nullable": true,
+              "type": "string"
+            },
+            "severity": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SeverityEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "source": {
+              "nullable": true,
+              "type": "string"
+            },
+            "source_type": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SourceTypeEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "stage": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/StageEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankEnum"
+                },
+                {
+                  "$ref": "#/components/schemas/NullEnum"
+                }
+              ]
+            },
+            "tag_ids": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array",
+              "writeOnly": true
+            },
+            "unifiedmitigationtype": {
+              "nullable": true,
+              "type": "integer"
+            },
+            "user": {
+              "format": "email",
+              "nullable": true,
+              "readOnly": true,
+              "type": "string"
+            },
+            "user_id": {
+              "readOnly": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "company",
+            "name",
+            "user",
+            "user_id"
+          ],
+          "type": "object"
+        },
+        "UnifiedMitigationProjectCreate": {
+          "properties": {
+            "company_id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "format": "uuid",
+              "readOnly": true,
+              "type": "string"
+            },
+            "metadata": {
+              "additionalProperties": {},
+              "nullable": true,
+              "type": "object"
+            },
+            "project": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "unified_mitigation": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "company_id",
+            "id",
+            "project",
+            "unified_mitigation"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "paths": {
+      "/v1/emm/edr_scan_schedules": {
+        "post": {
+          "operationId": "v1_emm_edr_scan_schedules_create",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              },
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              }
+            },
+            "required": true
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "v1"
+          ]
+        }
+      },
+      "/v1/emm/edr_scan_schedules/{id}": {
+        "patch": {
+          "operationId": "v1_emm_edr_scan_schedules_partial_update",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedEdrScanSchedule"
+                }
+              },
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedEdrScanSchedule"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedEdrScanSchedule"
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "v1"
+          ]
+        },
+        "put": {
+          "operationId": "v1_emm_edr_scan_schedules_update",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              },
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdrScanSchedule"
+                }
+              }
+            },
+            "required": true
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "v1"
+          ]
+        }
+      },
+      "/v1/mssp/public/partner/{id}/sso_settings": {
+        "post": {
+          "operationId": "v1_mssp_public_partner_sso_settings_create",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPartnerCustomerSSOSettingsWrite"
+                }
+              },
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPartnerCustomerSSOSettingsWrite"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPartnerCustomerSSOSettingsWrite"
+                }
+              }
+            },
+            "required": true
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "mssp_public"
+          ]
+        }
+      },
+      "/v1/test_scenarios/{id}": {
+        "patch": {
+          "operationId": "v1_test_scenarios_partial_update",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedScenarioMasterJobScenarioSerializerWrite"
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "scenarios"
+          ]
+        }
+      },
+      "/v1/unified_mitigation_projects": {
+        "post": {
+          "operationId": "v1_unified_mitigation_projects_create",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedMitigationProjectCreate"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedMitigationProjectCreate"
+                }
+              }
+            },
+            "required": true
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "detection engineering"
+          ]
+        }
+      },
+      "/v1/unified_mitigation_projects/{id}": {
+        "patch": {
+          "operationId": "v1_unified_mitigation_projects_partial_update",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedUnifiedMitigationProjectUpdate"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedUnifiedMitigationProjectUpdate"
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "detection engineering"
+          ]
+        }
+      },
+      "/v1/unified_mitigations": {
+        "post": {
+          "operationId": "v1_unified_mitigations_create",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedMitigationCreate"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedMitigationCreate"
+                }
+              }
+            },
+            "required": true
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "detection engineering"
+          ]
+        }
+      },
+      "/v1/unified_mitigations/{id}": {
+        "patch": {
+          "operationId": "v1_unified_mitigations_partial_update",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedUnifiedMitigationUpdate"
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchedUnifiedMitigationUpdate"
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "Account Token": []
+            },
+            {
+              "JSON Web Token": []
+            }
+          ],
+          "tags": [
+            "detection engineering"
+          ]
+        }
+      }
+    }
+  },
+  "source_sha256": "d072e3f14525df944b810f7ccebfd9a4d3721cb2c2ff5245eeaeb94d6a6c9917"
+}

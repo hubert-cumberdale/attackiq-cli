@@ -1,0 +1,5 @@
+{
+  "scenario_name": "EASM FortiGate CVE 2018 13379 Safe Applicability Probe",
+  "scenario_description": "Validates FortiOS CVE-2018-13379 SSL-VPN applicability without retrieving a file. Affected: FortiOS 5.4.6-5.4.12; FortiOS 5.6.3-5.6.7; FortiOS 6.0.0-6.0.4. First fixed release or required remediation: FortiOS 5.4 -> 5.4.13; FortiOS 5.6 -> 5.6.8; FortiOS 6.0 -> 6.0.5 or 6.2.0+. Prerequisites: SSL-VPN web-mode or tunnel-mode is enabled. Advisory source: https://www.fortiguard.com/psirt/FG-IR-18-384. Safe behavior: one HEAD request uses a traversal-shaped path that resolves only to a random nonexistent /var/empty canary; no file body is read. A positive response is an exposure signal only; this probe does not prove exploitability.",
+  "phase_description": "Fail closed unless approval, exact product, observed version, and prerequisites match. Affected: FortiOS 5.4.6-5.4.12; FortiOS 5.6.3-5.6.7; FortiOS 6.0.0-6.0.4. Fixed/remediated: FortiOS 5.4 -> 5.4.13; FortiOS 5.6 -> 5.6.8; FortiOS 6.0 -> 6.0.5 or 6.2.0+. one HEAD request uses a traversal-shaped path that resolves only to a random nonexistent /var/empty canary; no file body is read."
+}

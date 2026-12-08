@@ -1,0 +1,131 @@
+{
+  "description": "Handwritten synthetic binding subsets; no provider payloads or private metadata.",
+  "bundled": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "Synthetic binding contract",
+      "version": "test"
+    },
+    "paths": {
+      "/v1/assets": {
+        "get": {
+          "operationId": "v1_assets_list",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "page",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page_size",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "/v1/assets/{id}": {
+        "get": {
+          "operationId": "v1_assets_retrieve",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ]
+        }
+      },
+      "/v1/blueprints": {
+        "get": {
+          "operationId": "v1_blueprints_list",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "page",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page_size",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "candidate": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "Synthetic binding contract",
+      "version": "test"
+    },
+    "paths": {
+      "/v1/assets": {
+        "get": {
+          "operationId": "v1_assets_retrieve",
+          "parameters": []
+        }
+      },
+      "/v1/assets/{id}": {
+        "get": {
+          "operationId": "v1_assets_retrieve_2",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "blueprints_restored": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "Synthetic restored binding",
+      "version": "test"
+    },
+    "paths": {
+      "/v1/blueprints": {
+        "get": {
+          "operationId": "v1_blueprints_list",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "page",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page_size",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

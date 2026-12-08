@@ -1,0 +1,354 @@
+{
+  "adobe_aem_exposure_hardening": {
+    "scenario_name": "EASM Adobe AEM Unauthenticated Exposure Hardening Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates AEM Dispatcher, Sling, CRX, and OSGi exposure hardening without asserting a CVE-specific affected range.",
+    "product_aliases": ["Adobe AEM", "Adobe Experience Manager", "AEM"],
+    "version_policy": {
+      "mode": "all_supported",
+      "scheme": "numeric",
+      "affected_display": "all supported Adobe Experience Manager releases",
+      "fixed_display": "no CVE fix boundary; apply Adobe's current AEM and Dispatcher hardening guidance"
+    },
+    "prerequisites": ["the target is an approved AEM origin"],
+    "advisory_urls": ["https://experienceleague.adobe.com/en/docs/experience-manager-dispatcher/using/configuring/security-checklist"],
+    "safe_behavior": "HEAD-only requests target public hardening endpoints, follow no redirects, and retain no response body",
+    "tags": ["Initial Access", "Config Safe", "Web App", "Adobe"],
+    "assessment": "web_server",
+    "requests": [
+      {"method": "HEAD", "path": "/system/console/status-productinfo.json?aiq_easm_canary={canary}"},
+      {"method": "HEAD", "path": "/crx/de/index.jsp?aiq_easm_canary={canary}"},
+      {"method": "HEAD", "path": "/bin/querybuilder.json?path=/content&limit=0&aiq_easm_canary={canary}"},
+      {"method": "HEAD", "path": "/etc.json?aiq_easm_canary={canary}"},
+      {"method": "HEAD", "path": "/.json?aiq_easm_canary={canary}"}
+    ]
+  },
+  "check_point_vpn_cve_2024_24919": {
+    "scenario_name": "EASM Check Point VPN CVE 2024 24919 Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates CVE-2024-24919 applicability and defensive handling with a guaranteed-nonexistent canary.",
+    "product_aliases": ["Check Point VPN", "Check Point Security Gateway", "Check Point Quantum Security Gateway", "Check Point CloudGuard Network Security", "Check Point Quantum Spark Gateway"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "checkpoint",
+      "fixed_version_patterns": ["(?i)(?:hotfix|fixed|protected)\\s+CVE-2024-24919"],
+      "rules": [
+        {"family": "Check Point R77.30", "min": "R77.30", "max": "R77.30", "affected": "R77.30 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R80.10", "min": "R80.10", "max": "R80.10", "affected": "R80.10 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R80.20", "min": "R80.20", "max": "R80.20", "affected": "R80.20/R80.20SP without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R80.30", "min": "R80.30", "max": "R80.30", "affected": "R80.30 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R80.40", "min": "R80.40", "max": "R80.40", "affected": "R80.40 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R81", "min": "R81", "max": "R81", "affected": "R81 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R81.10", "min": "R81.10", "max": "R81.10", "affected": "R81.10 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix"},
+        {"family": "Check Point R81.20", "min": "R81.20", "max": "R81.20", "affected": "R81.20 without the CVE-2024-24919 hotfix", "fixed": "install the sk182336 preventative hotfix (sk182357 for Quantum Spark)"}
+      ]
+    },
+    "prerequisites": ["Remote Access VPN or the Mobile Access blade is enabled", "the preventative hotfix is not confirmed installed"],
+    "advisory_urls": ["https://support.checkpoint.com/results/sk/sk182336"],
+    "safe_behavior": "one bounded POST names only a nonexistent /var/empty canary and never requests or retains a sensitive file",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Check Point", "CVE-2024-24919"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "POST", "path": "/clients/MyCRL", "headers": {"Content-Type": "application/x-www-form-urlencoded"}, "body": "aCSHELL/../../../../var/empty/aiq-easm-canary-{canary}"}]
+  },
+  "cisco_asa_cve_2025_20362_20363": {
+    "scenario_name": "EASM Cisco ASA FTD CVE 2025 20362 20363 Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates Cisco ASA/FTD VPN web-server applicability for CVE-2025-20362 and CVE-2025-20363 without authentication bypass or code execution.",
+    "product_aliases": ["Cisco ASA", "Cisco Adaptive Security Appliance", "Cisco FTD", "Cisco Firepower Threat Defense"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "ASA 9.12", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.12", "before": "9.12.4.72", "affected": "ASA 9.12 before 9.12.4.72", "fixed": "9.12.4.72"},
+        {"family": "ASA 9.14", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.14", "before": "9.14.4.28", "affected": "ASA 9.14 before 9.14.4.28", "fixed": "9.14.4.28"},
+        {"family": "ASA 9.16", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.16", "before": "9.16.4.85", "affected": "ASA 9.16 before 9.16.4.85", "fixed": "9.16.4.85"},
+        {"family": "ASA 9.17", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.17", "affected": "ASA 9.17 all releases", "fixed": "migrate to a fixed release"},
+        {"family": "ASA 9.18", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.18", "before": "9.18.4.67", "affected": "ASA 9.18 before 9.18.4.67", "fixed": "9.18.4.67"},
+        {"family": "ASA 9.19", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.19", "affected": "ASA 9.19 all releases", "fixed": "migrate to a fixed release"},
+        {"family": "ASA 9.20", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.20", "before": "9.20.4.10", "affected": "ASA 9.20 before 9.20.4.10", "fixed": "9.20.4.10"},
+        {"family": "ASA 9.22", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.22", "before": "9.22.2.14", "affected": "ASA 9.22 before 9.22.2.14", "fixed": "9.22.2.14"},
+        {"family": "ASA 9.23", "products": ["Cisco ASA", "Cisco Adaptive Security Appliance"], "branch": "9.23", "before": "9.23.1.19", "affected": "ASA 9.23 before 9.23.1.19", "fixed": "9.23.1.19"},
+        {"family": "FTD 7.0", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.0", "before": "7.0.8.1", "affected": "FTD 7.0 before 7.0.8.1", "fixed": "7.0.8.1"},
+        {"family": "FTD 7.1", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.1", "affected": "FTD 7.1 all releases", "fixed": "migrate to a fixed release"},
+        {"family": "FTD 7.2", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.2", "before": "7.2.10.2", "affected": "FTD 7.2 before 7.2.10.2", "fixed": "7.2.10.2"},
+        {"family": "FTD 7.3", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.3", "affected": "FTD 7.3 all releases", "fixed": "migrate to a fixed release"},
+        {"family": "FTD 7.4", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.4", "before": "7.4.2.4", "affected": "FTD 7.4 before 7.4.2.4", "fixed": "7.4.2.4"},
+        {"family": "FTD 7.6", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.6", "before": "7.6.2.1", "affected": "FTD 7.6 before 7.6.2.1", "fixed": "7.6.2.1"},
+        {"family": "FTD 7.7", "products": ["Cisco FTD", "Cisco Firepower Threat Defense"], "branch": "7.7", "before": "7.7.10.1", "affected": "FTD 7.7 before 7.7.10.1", "fixed": "7.7.10.1"}
+      ]
+    },
+    "prerequisites": ["the VPN web server is enabled and internet-reachable"],
+    "advisory_urls": ["https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks"],
+    "safe_behavior": "one HEAD request targets the normal WebVPN login resource and sends no credentials or exploit material",
+    "actor_note": "The Salt Typhoon tag denotes threat-informed Cisco edge coverage; it does not assert actor use of these exact CVEs.",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Cisco", "CVE-2025-20362", "CVE-2025-20363", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/+CSCOE+/logon.html?aiq_easm_canary={canary}"}]
+  },
+  "cisco_secure_email_cve_2025_20393": {
+    "scenario_name": "EASM Cisco Secure Email CVE 2025 20393 Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates CVE-2025-20393 applicability without executing commands or accessing quarantine content.",
+    "product_aliases": ["Cisco Secure Email", "Cisco Secure Email Gateway", "Cisco Email Security Appliance", "Cisco ESA", "Cisco Secure Email and Web Manager", "Cisco SMA"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "Secure Email Gateway 15.0", "products": ["Cisco Secure Email", "Cisco Secure Email Gateway", "Cisco Email Security Appliance", "Cisco ESA"], "before": "15.0.5-016", "affected": "Secure Email Gateway 14.2 and earlier and 15.0 before 15.0.5-016", "fixed": "15.0.5-016"},
+        {"family": "Secure Email Gateway 15.5", "products": ["Cisco Secure Email", "Cisco Secure Email Gateway", "Cisco Email Security Appliance", "Cisco ESA"], "branch": "15.5", "before": "15.5.4-012", "affected": "Secure Email Gateway 15.5 before 15.5.4-012", "fixed": "15.5.4-012"},
+        {"family": "Secure Email Gateway 16.0", "products": ["Cisco Secure Email", "Cisco Secure Email Gateway", "Cisco Email Security Appliance", "Cisco ESA"], "branch": "16.0", "before": "16.0.4-016", "affected": "Secure Email Gateway 16.0 before 16.0.4-016", "fixed": "16.0.4-016"},
+        {"family": "Secure Email and Web Manager 15.0", "products": ["Cisco Secure Email and Web Manager", "Cisco SMA"], "before": "15.0.2-007", "affected": "Secure Email and Web Manager 15.0 and earlier before 15.0.2-007", "fixed": "15.0.2-007"},
+        {"family": "Secure Email and Web Manager 15.5", "products": ["Cisco Secure Email and Web Manager", "Cisco SMA"], "branch": "15.5", "before": "15.5.4-007", "affected": "Secure Email and Web Manager 15.5 before 15.5.4-007", "fixed": "15.5.4-007"},
+        {"family": "Secure Email and Web Manager 16.0", "products": ["Cisco Secure Email and Web Manager", "Cisco SMA"], "branch": "16.0", "before": "16.0.4-010", "affected": "Secure Email and Web Manager 16.0 before 16.0.4-010", "fixed": "16.0.4-010"}
+      ]
+    },
+    "prerequisites": ["Spam Quarantine is enabled", "Spam Quarantine is internet-reachable"],
+    "advisory_urls": ["https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4"],
+    "safe_behavior": "one HEAD request targets a nonexistent login canary and neither submits commands nor reads quarantine content",
+    "actor_note": "The Salt Typhoon tag denotes threat-informed Cisco edge coverage; Cisco attributed the reported campaign to a different tracked cluster, so this scenario makes no Salt Typhoon attribution claim.",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Cisco", "CVE-2025-20393", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/login?aiq_easm_canary={canary}"}]
+  },
+  "citrix_netscaler_cve_2023_4966": {
+    "scenario_name": "EASM Citrix NetScaler CVE 2023 4966 Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates Citrix Bleed applicability without requesting or retaining memory-derived content.",
+    "product_aliases": ["Citrix NetScaler", "Citrix NetScaler ADC", "Citrix NetScaler Gateway", "NetScaler ADC", "NetScaler Gateway", "NetScaler ADC FIPS", "NetScaler ADC NDcPP"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "NetScaler 14.1", "branch": "14.1", "before": "14.1-8.50", "affected": "NetScaler ADC/Gateway 14.1 before 14.1-8.50", "fixed": "14.1-8.50"},
+        {"family": "NetScaler 13.1", "products": ["Citrix NetScaler", "Citrix NetScaler ADC", "Citrix NetScaler Gateway", "NetScaler ADC", "NetScaler Gateway"], "branch": "13.1", "before": "13.1-49.15", "affected": "NetScaler ADC/Gateway 13.1 before 13.1-49.15", "fixed": "13.1-49.15"},
+        {"family": "NetScaler 13.0", "branch": "13.0", "before": "13.0-92.19", "affected": "NetScaler ADC/Gateway 13.0 before 13.0-92.19", "fixed": "13.0-92.19"},
+        {"family": "NetScaler 13.1-FIPS", "products": ["NetScaler ADC FIPS"], "branch": "13.1", "before": "13.1-37.164", "affected": "NetScaler ADC 13.1-FIPS before 13.1-37.164", "fixed": "13.1-37.164"},
+        {"family": "NetScaler 12.1", "products": ["Citrix NetScaler", "Citrix NetScaler ADC", "Citrix NetScaler Gateway", "NetScaler ADC", "NetScaler Gateway"], "branch": "12.1", "affected": "NetScaler ADC/Gateway 12.1 all EOL releases", "fixed": "migrate to a supported fixed release"},
+        {"family": "NetScaler 12.1-FIPS/NDcPP", "products": ["NetScaler ADC FIPS", "NetScaler ADC NDcPP"], "branch": "12.1", "before": "12.1-55.300", "affected": "NetScaler ADC 12.1-FIPS/NDcPP before 12.1-55.300", "fixed": "12.1-55.300"}
+      ]
+    },
+    "prerequisites": ["configured as a Gateway or AAA virtual server"],
+    "advisory_urls": ["https://support.citrix.com/external/article/579459/netscaler-adc-and-netscaler-gateway-secu.html"],
+    "safe_behavior": "one HEAD request uses a bounded well-known-resource canary and never requests oversized headers or consumes a body",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Citrix", "CVE-2023-4966"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/oauth/idp/.well-known/openid-configuration?aiq_easm_canary={canary}"}]
+  },
+  "palo_alto_globalprotect_cve_2026_0257": {
+    "scenario_name": "EASM Palo Alto GlobalProtect CVE 2026 0257 Applicability Probe",
+    "package_version": "2.0.0",
+    "summary": "Validates CVE-2026-0257 PAN-OS GlobalProtect applicability using only an invalid canary authentication.",
+    "product_aliases": ["Palo Alto GlobalProtect", "Palo Alto Networks GlobalProtect", "GlobalProtect", "PAN OS GlobalProtect"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "PAN-OS 12.1.2-12.1.4", "min": "12.1.2", "before": "12.1.4-h6", "affected": "PAN-OS 12.1.2 through 12.1.4-h5", "fixed": "12.1.4-h6"},
+        {"family": "PAN-OS 12.1.5-12.1.6", "min": "12.1.5", "before": "12.1.7", "affected": "PAN-OS 12.1.5 through 12.1.6", "fixed": "12.1.7"},
+        {"family": "PAN-OS 11.2.0-11.2.4", "min": "11.2.0", "before": "11.2.4-h17", "affected": "PAN-OS 11.2.0 through 11.2.4-h16", "fixed": "11.2.4-h17"},
+        {"family": "PAN-OS 11.2.5-11.2.7", "min": "11.2.5", "before": "11.2.7-h14", "affected": "PAN-OS 11.2.5 through 11.2.7-h13", "fixed": "11.2.7-h14"},
+        {"family": "PAN-OS 11.2.8-11.2.10", "min": "11.2.8", "before": "11.2.10-h7", "affected": "PAN-OS 11.2.8 through 11.2.10-h6", "fixed": "11.2.10-h7"},
+        {"family": "PAN-OS 11.2.11", "min": "11.2.11", "before": "11.2.12", "affected": "PAN-OS 11.2.11", "fixed": "11.2.12"},
+        {"family": "PAN-OS 11.1.0-11.1.4", "min": "11.1.0", "before": "11.1.4-h33", "affected": "PAN-OS 11.1.0 through 11.1.4-h32", "fixed": "11.1.4-h33"},
+        {"family": "PAN-OS 11.1.5-11.1.6", "min": "11.1.5", "before": "11.1.6-h32", "affected": "PAN-OS 11.1.5 through 11.1.6-h31", "fixed": "11.1.6-h32"},
+        {"family": "PAN-OS 11.1.7", "min": "11.1.7", "before": "11.1.7-h6", "affected": "PAN-OS 11.1.7 through 11.1.7-h5", "fixed": "11.1.7-h6"},
+        {"family": "PAN-OS 11.1.8-11.1.10", "min": "11.1.8", "before": "11.1.10-h25", "affected": "PAN-OS 11.1.8 through 11.1.10-h24", "fixed": "11.1.10-h25"},
+        {"family": "PAN-OS 11.1.11-11.1.13", "min": "11.1.11", "before": "11.1.13-h5", "affected": "PAN-OS 11.1.11 through 11.1.13-h4", "fixed": "11.1.13-h5"},
+        {"family": "PAN-OS 11.1.14", "min": "11.1.14", "before": "11.1.15", "affected": "PAN-OS 11.1.14", "fixed": "11.1.15"},
+        {"family": "PAN-OS 10.2.0-10.2.7", "min": "10.2.0", "before": "10.2.7-h34", "affected": "PAN-OS 10.2.0 through 10.2.7-h33", "fixed": "10.2.7-h34"},
+        {"family": "PAN-OS 10.2.8-10.2.10", "min": "10.2.8", "before": "10.2.10-h36", "affected": "PAN-OS 10.2.8 through 10.2.10-h35", "fixed": "10.2.10-h36"},
+        {"family": "PAN-OS 10.2.11-10.2.13", "min": "10.2.11", "before": "10.2.13-h21", "affected": "PAN-OS 10.2.11 through 10.2.13-h20", "fixed": "10.2.13-h21"},
+        {"family": "PAN-OS 10.2.14-10.2.16", "min": "10.2.14", "before": "10.2.16-h7", "affected": "PAN-OS 10.2.14 through 10.2.16-h6", "fixed": "10.2.16-h7"},
+        {"family": "PAN-OS 10.2.17-10.2.18", "min": "10.2.17", "before": "10.2.18-h6", "affected": "PAN-OS 10.2.17 through 10.2.18-h5", "fixed": "10.2.18-h6"}
+      ]
+    },
+    "prerequisites": ["a GlobalProtect portal or gateway is enabled"],
+    "advisory_urls": ["https://security.paloaltonetworks.com/CVE-2026-0257"],
+    "safe_behavior": "one bounded invalid canary login is submitted and no VPN session or tunnel is established",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Palo Alto Networks", "CVE-2026-0257"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "POST", "path": "/global-protect/login.esp", "headers": {"Content-Type": "application/x-www-form-urlencoded"}, "body": "user=aiq-easm-canary-{canary}&passwd=invalid-canary&portal=prelogin"}]
+  },
+  "cisco_ios_xe_cve_2023_20198_20273": {
+    "scenario_name": "EASM Cisco IOS XE CVE 2023 20198 20273 Safe Canary",
+    "package_version": "1.0.0",
+    "summary": "Validates IOS XE web UI applicability for CVE-2023-20198 and CVE-2023-20273 using inert WSMA and encoded-path canaries.",
+    "product_aliases": ["Cisco IOS XE", "Cisco Catalyst IOS XE", "Cisco Catalyst 3650 IOS XE", "Cisco Catalyst 3850 IOS XE"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "IOS XE 17.9", "branch": "17.9", "before": "17.9.4a", "affected": "IOS XE 17.9 before 17.9.4a", "fixed": "17.9.4a"},
+        {"family": "IOS XE 17.6", "branch": "17.6", "before": "17.6.6a", "affected": "IOS XE 17.6 before 17.6.6a", "fixed": "17.6.6a"},
+        {"family": "IOS XE 17.3", "branch": "17.3", "before": "17.3.8a", "affected": "IOS XE 17.3 before 17.3.8a", "fixed": "17.3.8a"},
+        {"family": "IOS XE 16.12 on Catalyst 3650/3850", "products": ["Cisco Catalyst 3650 IOS XE", "Cisco Catalyst 3850 IOS XE"], "branch": "16.12", "before": "16.12.10a", "affected": "IOS XE 16.12 before 16.12.10a on Catalyst 3650/3850", "fixed": "16.12.10a"}
+      ]
+    },
+    "prerequisites": ["the IOS XE HTTP or HTTPS server and web UI are enabled"],
+    "advisory_urls": ["https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-webui-privesc-j22SaA4z"],
+    "safe_behavior": "two HEAD requests carry only random WSMA and encoded-path canaries, with no commands, credentials, user creation, or implant content",
+    "actor_note": "Public reporting associates Salt Typhoon tradecraft with Cisco edge exploitation; the tag is threat-informed coverage and does not prove actor activity on a tested device.",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Cisco", "CVE-2023-20198", "CVE-2023-20273", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [
+      {"method": "HEAD", "path": "/webui_wsma_HTTP?aiq_easm_canary={canary}"},
+      {"method": "HEAD", "path": "/%25%36%31iq-easm-canary-{canary}"}
+    ]
+  },
+  "cisco_smart_install_cve_2018_0171": {
+    "scenario_name": "EASM Cisco Smart Install CVE 2018 0171 Connect Only Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates affected Cisco IOS/IOS XE Smart Install reachability for CVE-2018-0171 without transmitting a Smart Install message.",
+    "product_aliases": ["Cisco IOS", "Cisco IOS XE", "Cisco Smart Install Client"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "cisco_ios",
+      "rules": [
+        {"family": "Cisco IOS 15.0(2)SE", "products": ["Cisco IOS", "Cisco Smart Install Client"], "min": "15.0(2)SE", "before": "15.0(2)SE11", "affected": "IOS 15.0(2)SE through 15.0(2)SE10", "fixed": "15.0(2)SE11 or the Software Checker result for the exact platform"},
+        {"family": "Cisco IOS 15.2(5)E", "products": ["Cisco IOS", "Cisco Smart Install Client"], "min": "15.2(5)E", "before": "15.2(6)E", "affected": "IOS 15.2(5)E train", "fixed": "use the Cisco Software Checker for the exact platform"},
+        {"family": "IOS XE through 16.4.1", "products": ["Cisco IOS XE", "Cisco Smart Install Client"], "min": "3.1.0", "before": "16.4.2", "affected": "IOS XE 3.1 through 16.4.1 where Smart Install client is present", "fixed": "16.4.2 or the Software Checker result for the exact platform"},
+        {"family": "IOS XE 16.5", "products": ["Cisco IOS XE", "Cisco Smart Install Client"], "branch": "16.5", "before": "16.5.1b", "affected": "IOS XE 16.5 before 16.5.1b", "fixed": "16.5.1b"},
+        {"family": "IOS XE 16.6", "products": ["Cisco IOS XE", "Cisco Smart Install Client"], "branch": "16.6", "before": "16.6.2", "affected": "IOS XE 16.6 before 16.6.2", "fixed": "16.6.2"},
+        {"family": "IOS XE 16.7", "products": ["Cisco IOS XE", "Cisco Smart Install Client"], "branch": "16.7", "before": "16.7.1", "affected": "IOS XE 16.7 before 16.7.1", "fixed": "16.7.1"}
+      ]
+    },
+    "protocol": "tcp_connect",
+    "required_port": 4786,
+    "prerequisites": ["Smart Install client is enabled", "EASM observed TCP/4786 exposed"],
+    "advisory_urls": ["https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-smi2"],
+    "safe_behavior": "a single TCP connection is opened to explicit port 4786 and closed without sending any application bytes",
+    "actor_note": "Public reporting associates Salt Typhoon tradecraft with exposed Cisco network infrastructure; the tag is threat-informed coverage and not device-level attribution.",
+    "tags": ["Initial Access", "Config Safe", "Network", "T1190", "Vulnerability Exploitation", "Cisco", "CVE-2018-0171", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "CONNECT", "path": ""}]
+  },
+  "cisco_management_plane_exposure": {
+    "scenario_name": "EASM Cisco Management Plane Invalid Authentication Exposure Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates externally reachable Cisco management authentication surfaces without storing or using a valid account.",
+    "product_aliases": ["Cisco IOS", "Cisco IOS XE", "Cisco IOS XR"],
+    "version_policy": {"mode": "all_supported", "scheme": "cisco_ios", "affected_display": "identified supported Cisco IOS, IOS XE, and IOS XR releases", "fixed_display": "no CVE boundary; restrict management access and follow the supported-release hardening baseline"},
+    "prerequisites": ["the target is an approved management origin"],
+    "advisory_urls": ["https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure"],
+    "safe_behavior": "one bounded login uses a random username and fixed invalid password; no working credential is stored and a successful login is neither attempted nor accepted as proof",
+    "actor_note": "The Salt Typhoon tag reflects the management-plane exposure behavior in joint hardening guidance; it does not attribute any observed access to the actor.",
+    "tags": ["Initial Access", "Config Safe", "Network", "T1078", "T1133", "Cisco", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "POST", "path": "/webui/login", "headers": {"Content-Type": "application/x-www-form-urlencoded"}, "body": "username=aiq-easm-canary-{canary}&password=invalid-canary"}]
+  },
+  "cisco_trusted_provider_path_reachability": {
+    "scenario_name": "EASM Cisco Trusted Provider Path Management Reachability Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates management reachability from an explicitly approved trusted or provider source path.",
+    "product_aliases": ["Cisco IOS", "Cisco IOS XE", "Cisco IOS XR"],
+    "version_policy": {"mode": "all_supported", "scheme": "cisco_ios", "affected_display": "identified supported Cisco IOS, IOS XE, and IOS XR releases", "fixed_display": "no CVE boundary; enforce the approved provider-path access policy"},
+    "requires_source_zone": true,
+    "prerequisites": ["the named source zone is approved", "the target management origin is approved"],
+    "advisory_urls": ["https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure"],
+    "safe_behavior": "one HEAD request tests reachability only, with no authentication, configuration command, or response body",
+    "actor_note": "The Salt Typhoon tag reflects trusted-relationship threat modeling; it does not assert that the provider or tested device is compromised.",
+    "tags": ["Initial Access", "Config Safe", "Network", "T1199", "Cisco", "Salt Typhoon"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/?aiq_easm_provider_canary={canary}"}]
+  },
+  "exchange_proxylogon_cve_2021_26855": {
+    "scenario_name": "EASM Microsoft Exchange ProxyLogon CVE 2021 26855 Safe Canary",
+    "package_version": "1.0.0",
+    "summary": "Validates ProxyLogon CVE-2021-26855 build applicability and ECP request reachability without SSRF, authentication bypass, or mailbox access.",
+    "product_aliases": ["Microsoft Exchange Server", "Microsoft Exchange Server 2013", "Microsoft Exchange Server 2016", "Microsoft Exchange Server 2019", "Exchange 2013", "Exchange 2016", "Exchange 2019"],
+    "version_policy": {
+      "mode": "ranges",
+      "scheme": "numeric",
+      "rules": [
+        {"family": "Exchange 2013", "branch": "15.0", "before": "15.0.1497.12", "affected": "Exchange 2013 builds before 15.0.1497.12", "fixed": "15.0.1497.12 (CU23 plus the March 2021 security update)"},
+        {"family": "Exchange 2016 through CU18", "branch": "15.1", "before": "15.1.2106.13", "affected": "Exchange 2016 builds before 15.1.2106.13", "fixed": "15.1.2106.13 (CU18 security update)"},
+        {"family": "Exchange 2016 CU19", "min": "15.1.2176.0", "before": "15.1.2176.9", "affected": "Exchange 2016 CU19 builds before 15.1.2176.9", "fixed": "15.1.2176.9"},
+        {"family": "Exchange 2019 through CU7", "branch": "15.2", "before": "15.2.721.13", "affected": "Exchange 2019 builds through CU7 before 15.2.721.13", "fixed": "15.2.721.13"},
+        {"family": "Exchange 2019 CU8", "min": "15.2.792.0", "before": "15.2.792.10", "affected": "Exchange 2019 CU8 builds before 15.2.792.10", "fixed": "15.2.792.10"}
+      ]
+    },
+    "prerequisites": ["the target is an on-premises Exchange 2013, 2016, or 2019 HTTPS origin"],
+    "advisory_urls": ["https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26855"],
+    "safe_behavior": "one HEAD request targets a random nonexistent ECP resource and sends no X-BEResource cookie, web shell, credentials, or mailbox request",
+    "actor_note": "The Salt Typhoon tag denotes threat-informed Exchange initial-access coverage; it does not assert actor use of ProxyLogon against a tested server.",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Microsoft Exchange", "CVE-2021-26855", "Salt Typhoon"],
+    "assessment": "web_server",
+    "tenant_native_companion": "GhostEmperor - Microsoft Exchange Server ProxyLogon CVE-2021-26855",
+    "requests": [{"method": "HEAD", "path": "/ecp/aiq-easm-canary-{canary}.js"}]
+  },
+  "fortigate_cve_2018_13379": {
+    "scenario_name": "EASM FortiGate CVE 2018 13379 Safe Applicability Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates FortiOS CVE-2018-13379 SSL-VPN applicability without retrieving a file.",
+    "product_aliases": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"],
+    "version_policy": {"mode": "ranges", "scheme": "numeric", "rules": [
+      {"family": "FortiOS 5.4", "min": "5.4.6", "max": "5.4.12", "affected": "FortiOS 5.4.6-5.4.12", "fixed": "5.4.13"},
+      {"family": "FortiOS 5.6", "min": "5.6.3", "max": "5.6.7", "affected": "FortiOS 5.6.3-5.6.7", "fixed": "5.6.8"},
+      {"family": "FortiOS 6.0", "min": "6.0.0", "max": "6.0.4", "affected": "FortiOS 6.0.0-6.0.4", "fixed": "6.0.5 or 6.2.0+"}
+    ]},
+    "prerequisites": ["SSL-VPN web-mode or tunnel-mode is enabled"],
+    "advisory_urls": ["https://www.fortiguard.com/psirt/FG-IR-18-384"],
+    "safe_behavior": "one HEAD request uses a traversal-shaped path that resolves only to a random nonexistent /var/empty canary; no file body is read",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Fortinet", "CVE-2018-13379"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/remote/fgt_lang?lang=/../../../..//////////var/empty/aiq-easm-canary-{canary}"}]
+  },
+  "fortigate_cve_2023_27997": {
+    "scenario_name": "EASM FortiGate CVE 2023 27997 Safe Applicability Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates CVE-2023-27997 FortiOS and FortiOS-6K7K applicability without overflow material.",
+    "product_aliases": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS", "FortiOS-6K7K", "Fortinet FortiOS-6K7K"],
+    "version_policy": {"mode": "ranges", "scheme": "numeric", "rules": [
+      {"family": "FortiOS 7.2", "products": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"], "min": "7.2.0", "max": "7.2.4", "affected": "FortiOS 7.2.0-7.2.4", "fixed": "7.2.5"},
+      {"family": "FortiOS 7.0", "products": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"], "min": "7.0.0", "max": "7.0.11", "affected": "FortiOS 7.0.0-7.0.11", "fixed": "7.0.12"},
+      {"family": "FortiOS 6.4", "products": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"], "min": "6.4.0", "max": "6.4.12", "affected": "FortiOS 6.4.0-6.4.12", "fixed": "6.4.13"},
+      {"family": "FortiOS 6.2", "products": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"], "min": "6.2.0", "max": "6.2.13", "affected": "FortiOS 6.2.0-6.2.13", "fixed": "6.2.14"},
+      {"family": "FortiOS 6.0", "products": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"], "min": "6.0.0", "max": "6.0.16", "affected": "FortiOS 6.0.0-6.0.16", "fixed": "6.0.17"},
+      {"family": "FortiOS-6K7K 7.0", "products": ["FortiOS-6K7K", "Fortinet FortiOS-6K7K"], "versions": ["7.0.5", "7.0.10"], "affected": "FortiOS-6K7K 7.0.5 or 7.0.10", "fixed": "7.0.12"},
+      {"family": "FortiOS-6K7K 6.4", "products": ["FortiOS-6K7K", "Fortinet FortiOS-6K7K"], "versions": ["6.4.2", "6.4.6", "6.4.8", "6.4.10", "6.4.12"], "affected": "FortiOS-6K7K 6.4.2, 6.4.6, 6.4.8, 6.4.10, or 6.4.12", "fixed": "6.4.13"},
+      {"family": "FortiOS-6K7K 6.2", "products": ["FortiOS-6K7K", "Fortinet FortiOS-6K7K"], "versions": ["6.2.4", "6.2.6", "6.2.7", "6.2.9", "6.2.10", "6.2.11", "6.2.12", "6.2.13"], "affected": "FortiOS-6K7K 6.2.4, 6.2.6-6.2.7, or 6.2.9-6.2.13", "fixed": "6.2.15"},
+      {"family": "FortiOS-6K7K 6.0", "products": ["FortiOS-6K7K", "Fortinet FortiOS-6K7K"], "versions": ["6.0.10", "6.0.12", "6.0.13", "6.0.14", "6.0.15", "6.0.16"], "affected": "FortiOS-6K7K 6.0.10 or 6.0.12-6.0.16", "fixed": "6.0.17"}
+    ]},
+    "prerequisites": ["SSL-VPN is enabled"],
+    "advisory_urls": ["https://www.fortiguard.com/psirt/FG-IR-23-097"],
+    "safe_behavior": "one bounded HEAD request targets a nonexistent SSL-VPN resource and sends no heap-shaping or overflow bytes",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Fortinet", "CVE-2023-27997"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/remote/aiq-easm-canary-{canary}"}]
+  },
+  "fortigate_cve_2024_21762": {
+    "scenario_name": "EASM FortiGate CVE 2024 21762 Safe Applicability Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates CVE-2024-21762 FortiOS SSL-VPN applicability without chunked or overflow material.",
+    "product_aliases": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"],
+    "version_policy": {"mode": "ranges", "scheme": "numeric", "rules": [
+      {"family": "FortiOS 7.4", "min": "7.4.0", "max": "7.4.2", "affected": "FortiOS 7.4.0-7.4.2", "fixed": "7.4.3"},
+      {"family": "FortiOS 7.2", "min": "7.2.0", "max": "7.2.6", "affected": "FortiOS 7.2.0-7.2.6", "fixed": "7.2.7"},
+      {"family": "FortiOS 7.0", "min": "7.0.0", "max": "7.0.13", "affected": "FortiOS 7.0.0-7.0.13", "fixed": "7.0.14"},
+      {"family": "FortiOS 6.4", "min": "6.4.0", "max": "6.4.14", "affected": "FortiOS 6.4.0-6.4.14", "fixed": "6.4.15"},
+      {"family": "FortiOS 6.2", "min": "6.2.0", "max": "6.2.15", "affected": "FortiOS 6.2.0-6.2.15", "fixed": "6.2.16"},
+      {"family": "FortiOS 6.0", "branch": "6.0", "affected": "FortiOS 6.0 all releases", "fixed": "migrate to a fixed release"}
+    ]},
+    "prerequisites": ["SSL-VPN is enabled"],
+    "advisory_urls": ["https://www.fortiguard.com/psirt/FG-IR-24-015"],
+    "safe_behavior": "one ordinary bounded HEAD request targets a nonexistent SSL-VPN resource and sends neither chunked encoding nor overflow material",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Fortinet", "CVE-2024-21762"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/remote/login?aiq_easm_canary={canary}"}]
+  },
+  "fortigate_cve_2024_55591_2025_24472": {
+    "scenario_name": "EASM FortiGate CVE 2024 55591 2025 24472 Safe Applicability Probe",
+    "package_version": "1.0.0",
+    "summary": "Validates FortiOS management-interface applicability for CVE-2024-55591 and CVE-2025-24472 without bypassing authentication.",
+    "product_aliases": ["Fortinet FortiGate", "FortiGate", "Fortinet FortiOS", "FortiOS"],
+    "version_policy": {"mode": "ranges", "scheme": "numeric", "rules": [
+      {"family": "FortiOS 7.0", "min": "7.0.0", "max": "7.0.16", "affected": "FortiOS 7.0.0-7.0.16", "fixed": "7.0.17"}
+    ]},
+    "prerequisites": ["the administrative interface is network-reachable"],
+    "advisory_urls": ["https://www.fortiguard.com/psirt/FG-IR-24-535"],
+    "safe_behavior": "one HEAD request targets a random nonexistent login resource and never upgrades a WebSocket, creates an administrator, or changes configuration",
+    "tags": ["Initial Access", "Config Safe", "Web App", "T1190", "Vulnerability Exploitation", "Fortinet", "CVE-2024-55591", "CVE-2025-24472"],
+    "assessment": "edge_appliance",
+    "requests": [{"method": "HEAD", "path": "/login?aiq_easm_canary={canary}"}]
+  }
+}

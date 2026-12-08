@@ -1,0 +1,109 @@
+site_name: AttackIQ CLI Docs
+site_description: Public operator and architecture documentation for AttackIQ CLI workflows.
+site_author: AttackIQ CLI Maintainer
+site_url: https://hubert-cumberdale.github.io/attackiq-cli/
+repo_url: https://github.com/hubert-cumberdale/attackiq-cli
+edit_uri: edit/docs-site/docs/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+validation:
+  nav:
+    omitted_files: ignore
+
+theme:
+  name: readthedocs
+  highlightjs: true
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - fenced_code
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation and First Use: wiki/getting-started.md
+      - Authentication: wiki/authentication.md
+  - Operator Workflows:
+      - Operator Guide: wiki/operator-guide.md
+      - Assessment Workflows: wiki/attackiq-assessment-workflows.md
+      - Production Operator Runbook: PRODUCTION_OPERATOR_RUNBOOK.md
+      - Bank Baseline Deployment: playbooks/bank-baselines-production.md
+      - Configuration Backup: CONFIGURATION_BACKUP_RUNBOOK.md
+      - Enterprise BAS: wiki/enterprise-bas-workflows.md
+      - Anvilogic Coverage Reconciliation: ANVILOGIC_RECONCILIATION.md
+      - Dataset Joining: JOINER.md
+      - Guide Index: wiki/index.md
+  - Scenario Development:
+      - Course:
+          - Start Here: playbooks/scenario-development/index.md
+          - Orientation and Setup: playbooks/scenario-development/orientation.md
+          - Design: playbooks/scenario-development/design.md
+          - Local Canary: playbooks/scenario-development/local-canary.md
+          - Bounded HTTP: playbooks/scenario-development/bounded-http.md
+          - Multi-phase Scenario: playbooks/scenario-development/multi-phase.md
+          - Packaging and Handoff: playbooks/scenario-development/packaging.md
+          - Advanced Reference: playbooks/scenario-development/advanced.md
+      - Scenario Wizard Reference: SCENARIO_WIZARD_LOCAL_CREATE.md
+      - Scenario Upload: playbooks/scenario-upload.md
+  - Architecture and Reference:
+      - Current State: STATE.md
+      - CLI Architecture: ARCHITECTURE.md
+      - Architecture Standards: ARCHITECTURE_STANDARDS.md
+      - Call Flow: CALL_FLOW.md
+      - TUI Flow: TUI_FLOW.md
+      - TUI UX Model: UX_MODEL.md
+      - TUI Dry-Run Preview Design: TUI_DRY_RUN_PREVIEW_DESIGN.md
+      - Export Flow: EXPORT_FLOW.md
+      - Joiner Flow: JOINER_FLOW.md
+      - Catalog Contract: CATALOG_CONTRACT.md
+      - Integration Boundaries: INTEGRATION_BOUNDARIES.md
+      - AIQ Assist MCP Contract: AIQ_ASSIST_MCP_CONTRACT.md
+      - AIQ Assist MCP Provider Intake: AIQ_ASSIST_MCP_PROVIDER_INTAKE.md
+      - AIQ Assist MCP Adapter Design: AIQ_ASSIST_MCP_ADAPTER_DESIGN.md
+      - Integration Card Template: integration-cards/AIQ_INTEGRATION.md
+      - AIQ Assist MCP Integration Card: integration-cards/AIQ_ASSIST_MCP.md
+      - Read-Only Wrapper Inventory: READ_ONLY_WRAPPER_INVENTORY.md
+      - Production Readiness: PRODUCTION_READINESS.md
+  - Contributor Governance:
+      - Collaborator Playbook: COLLABORATOR_PLAYBOOK.md
+      - Governance: GOVERNANCE.md
+      - Session Bootstrap: SESSION_BOOTSTRAP.md
+      - Review Standards: REVIEW_STANDARDS.md
+      - Review Automation: REVIEW_AUTOMATION.md
+      - Regression Testing Strategy: REGRESSION_TESTING_STRATEGY.md
+      - Shared Agent Snippets: agent-snippets.md
+      - Sub-Agent Scope: sub-agent-scope.md
+      - Screenshot Guidelines: wiki/screenshots.md
+      - Decisions: DECISIONS.md
+      - Roadmap: ROADMAP.md
+  - Release and Delivery:
+      - v0.2.0 Beta Candidate: RELEASE_V0_2_0.md
+      - Public Release: PUBLIC_RELEASE.md
+      - Versioning: VERSIONING.md
+      - Documentation Hosting: DOCS_HOSTING.md
+      - Release-Prep Evidence Checklist: RELEASE_PREP_EVIDENCE_CHECKLIST.md
+      - Artifactory Delivery: ARTIFACTORY_DELIVERY.md
+      - No-Artifactory Evidence Template: NO_ARTIFACTORY_RELEASE_EVIDENCE_TEMPLATE.md
+      - Signing and Attestation: SIGNING_ATTESTATION.md
+      - Post-Download Package Evidence: POST_DOWNLOAD_PACKAGE_EVIDENCE_CHECKLIST.md
+  - Historical Reviews and Evidence:
+      - 2026-02-12 Architecture and Security Review: REVIEW_2026-02-12_ARCH_SECURITY_TESTS.md
+      - 2026-05-27 Enterprise Maturity Review: REVIEW_2026-05-27_ENTERPRISE_MATURITY.md
+      - 2026-05-29 Post-75 Release Readiness: REVIEW_2026-05-29_POST_75_RELEASE_READINESS.md
+      - 2026-07-08 Project Direction Review: REVIEW_2026-07-08_PROJECT_DIRECTION.md
+      - 2026-07-17 Wrapper Selection Review: READ_ONLY_WRAPPER_2026-07-17_SELECTION_REVIEW.md
+      - Wrapper Redaction and Retention Review: READ_ONLY_WRAPPER_REDACTION_RETENTION_REVIEW.md
+      - Detection Rule Wrapper Review: DETECTION_RULE_WRAPPER_REVIEW.md
+      - Backup Domain Intake: BACKUP_DOMAIN_INTAKE_OBSERVABLE_FIELD_MAPPINGS.md
+      - Hash-Pinned Lock Evaluation: HASH_PINNED_LOCK_EVALUATION.md
+      - Release Audit Wrapper Evaluation: RELEASE_AUDIT_WRAPPER_EVALUATION.md
+      - Deferred GA Stable Contract: GA_STABLE_CONTRACT.md
+      - Deferred GA Gate 5 Readiness: GA_GATE_5_READINESS_CHECKLIST.md
+      - Maintenance and Release Evidence: MAINTENANCE.md
