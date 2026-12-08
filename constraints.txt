@@ -38,7 +38,7 @@ pyparsing==3.3.2
 pytest==9.0.3
 PyYAML==6.0.3
 requests==2.33.0
-rich==13.9.4
+rich==15.0.0
 ruff==0.6.9
 setuptools==84.1.0
 shellingham==1.5.4
