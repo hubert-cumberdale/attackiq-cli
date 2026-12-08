@@ -37,7 +37,7 @@ dependencies = [
 dev = [
     "pytest>=9.0.3,<10",
     "ruff>=0.6,<0.7",
-    "mypy>=1.10,<2.0",
+    "mypy>=1.10,<3.0",
     "setuptools>=84.1.0,<85",
     "wheel>=0.46.2,<0.47",
 ]
